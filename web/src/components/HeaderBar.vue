@@ -22,12 +22,6 @@ function handleSelectUser(userId: number) {
     <!-- 1. Tall Top Gray Cover Banner (Matching Balsamiq Wireframe Page 5) -->
     <div class="cover-banner">
       <div class="banner-top-row">
-        <!-- Left: Flowmap Button -->
-        <button type="button" class="btn-tool" title="User Flow Map">
-          <Icon icon="mdi:swap-horizontal" width="16" height="16" />
-          <span>{{ langStore.currentLang === 'km' ? 'ផែនទីលំហូរ' : 'Flow Map' }}</span>
-        </button>
-
         <!-- Right Utility Buttons -->
         <div class="banner-tools-right">
           <button type="button" class="btn-tool-icon" title="Notifications">
@@ -144,7 +138,7 @@ function handleSelectUser(userId: number) {
           </div>
         </div>
 
-        <!-- 3. Wireframe Pill Tabs (Hidden on /dashboard so right card can start at the top) -->
+        <!-- 3. Wireframe Pill Tabs (Hidden on /dashboard where they are placed in the left column) -->
         <nav v-if="route.path !== '/dashboard'" class="wireframe-tabs">
           <router-link
             to="/dashboard"
@@ -241,7 +235,7 @@ function handleSelectUser(userId: number) {
   margin: 0 auto;
   padding: 0.85rem 1.5rem;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
 }
 
@@ -281,21 +275,6 @@ function handleSelectUser(userId: number) {
   transform: translateY(-1px);
 }
 
-.btn-lang-tool {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.flag-icon {
-  width: 19px;
-  height: 14px;
-  border-radius: 2px;
-  object-fit: cover;
-  flex-shrink: 0;
-  border: 1px solid rgba(15, 23, 42, 0.2);
-}
-
 /* 2. White Profile Section */
 .profile-section {
   background-color: #ffffff;
@@ -331,7 +310,7 @@ function handleSelectUser(userId: number) {
   align-items: center;
   justify-content: center;
   color: #374151;
-  box-shadow: none;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
 }
 
 .profile-details {
