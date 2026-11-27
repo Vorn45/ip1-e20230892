@@ -5,7 +5,7 @@ export const INITIAL_USERS: User[] = [
     id: 1,
     email: 'piseth@digitech.kh',
     name: 'Piseth Panhavorn',
-    nameKm: 'ពិសិដ្ឋ បញ្ញាវុឌ្ឍ',
+    nameKm: 'ពិសិដ្ឋ បញ្ញាវន្ត័',
     role: 'MANAGER',
     roleTitleKm: 'ប្រធានក្រុមឌីហ្សាញ UI/UX',
     phone: '010 84 36 12'

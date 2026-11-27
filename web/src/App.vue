@@ -24,7 +24,7 @@ onMounted(() => {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: #f8fafc;
+  background-color: #ffffff;
 }
 
 .main-content {

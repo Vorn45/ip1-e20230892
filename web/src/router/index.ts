@@ -10,7 +10,7 @@ const routes: RouteRecordRaw[] = [
     path: '/dashboard',
     name: 'dashboard',
     component: () => import('../views/DashboardView.vue'),
-    meta: { title: 'Dashboard (ផ្ទាំងព័ត៌មាន) - PlanFlow' }
+    meta: { title: 'Task' }
   },
   {
     path: '/tasks',

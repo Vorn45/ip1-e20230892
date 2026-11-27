@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { ref } from 'vue';
+import { useRoute } from 'vue-router';
 import { Icon } from '@iconify/vue';
 import { useUserStore } from '../stores/userStore';
 import { useLangStore } from '../stores/langStore';
 
+const route = useRoute();
 const userStore = useUserStore();
 const langStore = useLangStore();
 
@@ -17,79 +19,161 @@ function handleSelectUser(userId: number) {
 
 <template>
   <header class="app-header">
-    <!-- Top Bar with User Profile matching Balsamiq Page 5 -->
-    <div class="header-inner">
-      <div class="user-profile-section">
-        <div class="avatar-circle">
-          <Icon icon="mdi:account" width="32" height="32" />
-        </div>
-
-        <div class="user-info">
-          <div class="user-name-row">
-            <span class="user-name">
-              {{ langStore.currentLang === 'km' ? userStore.currentUser?.nameKm : userStore.currentUser?.name }}
-            </span>
-          </div>
-          <div class="user-role-title">
-            {{ langStore.currentLang === 'km' ? userStore.currentUser?.roleTitleKm : userStore.currentUser?.role }}
-          </div>
-          <div class="user-contact">
-            <Icon icon="mdi:phone" width="14" height="14" class="icon-inline" />
-            <span>{{ userStore.currentUser?.phone }}</span>
-            <span class="dot-separator">·</span>
-            <Icon icon="mdi:email-outline" width="14" height="14" class="icon-inline" />
-            <span>{{ userStore.currentUser?.email }}</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right Header Actions -->
-      <div class="header-actions">
-        <!-- Language Switcher -->
-        <button
-          type="button"
-          class="btn-lang"
-          @click="langStore.toggleLang()"
-          title="Toggle Language"
-        >
-          <Icon icon="mdi:translate" width="16" height="16" />
-          <span>{{ langStore.currentLang === 'km' ? 'ខ្មែរ (KM)' : 'English (EN)' }}</span>
+    <!-- 1. Tall Top Gray Cover Banner (Matching Balsamiq Wireframe Page 5) -->
+    <div class="cover-banner">
+      <div class="banner-top-row">
+        <!-- Left: Flowmap Button -->
+        <button type="button" class="btn-tool" title="User Flow Map">
+          <Icon icon="mdi:swap-horizontal" width="16" height="16" />
+          <span>{{ langStore.currentLang === 'km' ? 'ផែនទីលំហូរ' : 'Flow Map' }}</span>
         </button>
 
-        <!-- Switch Role Modal Trigger (Page 11) -->
-        <button
-          type="button"
-          class="btn-role-trigger"
-          @click="showRoleModal = true"
-        >
-          <Icon icon="mdi:account-switch-outline" width="16" height="16" />
-          <span>{{ langStore.currentLang === 'km' ? 'តួនាទី និង ភារកិច្ច' : 'Switch Role' }}</span>
-        </button>
+        <!-- Right Utility Buttons -->
+        <div class="banner-tools-right">
+          <button type="button" class="btn-tool-icon" title="Notifications">
+            <Icon icon="mdi:bell" width="17" height="17" />
+          </button>
 
-        <!-- Notification Bell Icon -->
-        <div class="icon-btn" title="Notifications">
-          <Icon icon="mdi:bell-outline" width="20" height="20" />
+          <button
+            type="button"
+            class="btn-tool btn-lang-tool"
+            @click="langStore.toggleLang()"
+            :title="langStore.currentLang === 'km' ? 'Switch to English' : 'ប្តូរទៅភាសាខ្មែរ'"
+          >
+            <!-- Cambodia Flag -->
+            <svg
+              v-if="langStore.currentLang === 'km'"
+              class="flag-icon"
+              viewBox="0 0 64 48"
+              width="18"
+              height="13"
+            >
+              <rect width="64" height="48" fill="#032ea6" />
+              <rect y="12" width="64" height="24" fill="#e00025" />
+              <g fill="#ffffff">
+                <path d="M32 16l-3.5 5.5h7zM24 20l-3 4.5h6zM40 20l-3 4.5h6zM18 24.5h28v4.5H18zM20 29h24v2H20z" />
+              </g>
+            </svg>
+
+            <!-- UK Flag -->
+            <svg
+              v-else
+              class="flag-icon"
+              viewBox="0 0 60 30"
+              width="18"
+              height="13"
+            >
+              <clipPath id="uk-flag-svg"><path d="M0,0 v30 h60 v-30 z"/></clipPath>
+              <g clip-path="url(#uk-flag-svg)">
+                <path d="M0,0 v30 h60 v-30 z" fill="#012169"/>
+                <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+                <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/>
+                <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
+                <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+              </g>
+            </svg>
+
+            <span>{{ langStore.currentLang === 'km' ? 'ខ្មែរ' : 'EN' }}</span>
+          </button>
+
+          <button type="button" class="btn-tool-icon" title="Edit Profile">
+            <Icon icon="mdi:pencil-outline" width="17" height="17" />
+          </button>
+
+          <button type="button" class="btn-tool-icon" title="More Options">
+            <Icon icon="mdi:dots-horizontal" width="17" height="17" />
+          </button>
         </div>
       </div>
     </div>
 
-    <!-- Main Navigation Tabs matching Balsamiq Page 5 -->
-    <nav class="nav-tabs-bar">
-      <router-link to="/dashboard" class="tab-item" active-class="tab-active">
-        <Icon icon="mdi:view-dashboard-outline" width="16" height="16" class="tab-icon" />
-        <span>{{ langStore.currentLang === 'km' ? 'ផ្ទាំងព័ត៌មាន (Dashboard)' : 'Dashboard' }}</span>
-      </router-link>
-      <router-link to="/tasks" class="tab-item" active-class="tab-active">
-        <Icon icon="mdi:clipboard-check-outline" width="16" height="16" class="tab-icon" />
-        <span>{{ langStore.currentLang === 'km' ? 'ការងារ (Tasks)' : 'Tasks Explorer' }}</span>
-      </router-link>
-      <router-link to="/tasks/new" class="tab-item btn-tab-create" active-class="tab-active">
-        <Icon icon="mdi:plus-circle-outline" width="16" height="16" class="tab-icon" />
-        <span>{{ langStore.currentLang === 'km' ? 'បង្កើតការងារថ្មី' : 'Create Task' }}</span>
-      </router-link>
-    </nav>
+    <!-- 2. Profile Area (White background with overlapping circular avatar) -->
+    <div class="profile-section">
+      <div class="profile-inner">
+        <div class="profile-row">
+          <!-- Big Avatar positioned 50% across the banner boundary -->
+          <div class="avatar-wrapper">
+            <div class="avatar-large">
+              <Icon icon="mdi:account" width="60" height="60" />
+            </div>
+          </div>
 
-    <!-- Role Switcher Modal (Matches Balsamiq Page 11) -->
+          <!-- User Details -->
+          <div class="profile-details">
+            <!-- Line 1: Name -->
+            <div class="profile-line">
+              <span class="icon-slot">
+                <Icon icon="mdi:account-outline" width="20" height="20" />
+              </span>
+              <span class="profile-name-text">
+                {{ langStore.currentLang === 'km' ? userStore.currentUser?.nameKm : userStore.currentUser?.name }}
+              </span>
+            </div>
+
+            <!-- Line 2: Phone Number (Moved up above role) -->
+            <div class="profile-line">
+              <span class="icon-slot">
+                <Icon icon="mdi:phone" width="17" height="17" />
+              </span>
+              <span class="profile-phone-text">
+                {{ userStore.currentUser?.phone }}
+              </span>
+            </div>
+
+            <!-- Line 3: Role (After phone number) -->
+            <div class="profile-line">
+              <span class="icon-slot"></span>
+              <span class="profile-role-text">
+                {{ langStore.currentLang === 'km' ? userStore.currentUser?.roleTitleKm : userStore.currentUser?.role }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Action Buttons -->
+          <div class="profile-actions">
+            <button
+              type="button"
+              class="btn-wireframe"
+              @click="showRoleModal = true"
+            >
+              {{ langStore.currentLang === 'km' ? 'តួនាទី និង ភារកិច្ច' : 'Role & Persona' }}
+            </button>
+            <button type="button" class="btn-wireframe">
+              {{ langStore.currentLang === 'km' ? 'រចនាសម្ព័ន្ធ' : 'Org Structure' }}
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Wireframe Pill Tabs (Hidden on /dashboard so right card can start at the top) -->
+        <nav v-if="route.path !== '/dashboard'" class="wireframe-tabs">
+          <router-link
+            to="/dashboard"
+            class="tab-pill"
+            :class="{ 'tab-pill-active': route.path === '/dashboard' || route.path.startsWith('/tasks') }"
+          >
+            {{ langStore.currentLang === 'km' ? 'ការងារ' : 'Tasks' }}
+          </router-link>
+
+          <button type="button" class="tab-pill">
+            {{ langStore.currentLang === 'km' ? 'សកម្មភាព' : 'Activities' }}
+          </button>
+
+          <router-link
+            to="/projects"
+            class="tab-pill"
+            :class="{ 'tab-pill-active': route.path.startsWith('/projects') }"
+          >
+            {{ langStore.currentLang === 'km' ? 'គម្រោង' : 'Projects' }}
+          </router-link>
+
+          <button type="button" class="tab-pill">
+            {{ langStore.currentLang === 'km' ? 'របាយការណ៍' : 'Reports' }}
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Role Switcher Modal (Balsamiq Page 11) -->
     <div v-if="showRoleModal" class="modal-overlay" @click.self="showRoleModal = false">
       <div class="modal-card">
         <div class="modal-header">
@@ -142,135 +226,217 @@ function handleSelectUser(userId: number) {
 <style scoped>
 .app-header {
   background-color: #ffffff;
-  border-bottom: 2px solid #e2e8f0;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
-.header-inner {
+/* 1. Tall Top Gray Cover Banner */
+.cover-banner {
+  background-color: #f1f3f5;
+  border-bottom: 1.5px solid #0f172a;
+  height: 200px;
+  position: relative;
+}
+
+.banner-top-row {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 1.25rem 1.5rem 1rem;
+  padding: 0.85rem 1.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.user-profile-section {
+.banner-tools-right {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 0.5rem;
 }
 
-.avatar-circle {
-  width: 58px;
-  height: 58px;
+.btn-tool,
+.btn-tool-icon {
+  background: #ffffff;
+  border: 1.5px solid #0f172a;
+  border-radius: 6px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.85rem;
+  font-family: inherit;
+  font-weight: 600;
+  color: #0f172a;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  transition: all 0.12s ease;
+  min-height: 32px;
+}
+
+.btn-tool-icon {
+  width: 32px;
+  padding: 0;
+}
+
+.btn-tool:hover,
+.btn-tool-icon:hover {
+  background-color: #f8fafc;
+  transform: translateY(-1px);
+}
+
+.btn-lang-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.flag-icon {
+  width: 19px;
+  height: 14px;
+  border-radius: 2px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(15, 23, 42, 0.2);
+}
+
+/* 2. White Profile Section */
+.profile-section {
+  background-color: #ffffff;
+  padding-bottom: 1.25rem;
+}
+
+.profile-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.profile-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.75rem;
+  position: relative;
+}
+
+.avatar-wrapper {
+  flex-shrink: 0;
+  margin-top: -55px; /* Overlaps 50% across the line */
+  z-index: 10;
+}
+
+.avatar-large {
+  width: 110px;
+  height: 110px;
   border-radius: 50%;
-  background-color: #f1f5f9;
-  border: 2px solid #cbd5e1;
+  background-color: #e5e7eb;
+  border: 2px solid #0f172a;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #475569;
+  color: #374151;
+  box-shadow: none;
 }
 
-.user-name {
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: #0f172a;
+.profile-details {
+  flex: 1;
+  padding-top: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
-.user-role-title {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #475569;
-  margin: 0.15rem 0;
-}
-
-.user-contact {
+.profile-line {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.825rem;
-  color: #64748b;
-  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
-.icon-inline {
-  color: #64748b;
+.icon-slot {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-}
-
-.dot-separator {
-  margin: 0 0.25rem;
-  color: #94a3b8;
-}
-
-.btn-lang {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  background-color: #f8fafc;
-  border: 1px solid #cbd5e1;
-  border-radius: 0.5rem;
-  padding: 0.45rem 0.85rem;
-  font-size: 0.85rem;
-  font-weight: 700;
   color: #0f172a;
-  cursor: pointer;
-  transition: all 0.15s ease;
 }
 
-.btn-lang:hover {
-  background-color: #e2e8f0;
+.profile-name-text {
+  font-size: 1.35rem;
+  font-weight: normal;
+  color: #0f172a;
+  line-height: 1.2;
 }
 
-.btn-role-trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  background-color: #0f172a;
-  border: 1px solid #0f172a;
-  border-radius: 0.5rem;
-  padding: 0.45rem 1rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #ffffff;
-  cursor: pointer;
-  transition: all 0.15s ease;
+.profile-phone-text {
+  font-size: 0.9rem;
+  font-weight: normal;
+  color: #0f172a;
 }
 
-.tab-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.85rem 1.25rem;
+.profile-role-text {
   font-size: 0.95rem;
+  font-weight: normal;
+  color: #4b5563;
+}
+
+.profile-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  align-self: center;
+  padding-top: 0.85rem;
+  }
+
+.btn-wireframe {
+  background: #ffffff;
+  border: 1.5px solid #0f172a;
+  border-radius: 6px;
+  padding: 0.45rem 1.25rem;
+  font-size: 0.875rem;
+  font-family: inherit;
   font-weight: 700;
-  color: #475569;
-  text-decoration: none;
-  border-bottom: 3px solid transparent;
-  transition: all 0.15s ease;
-}
-
-.check-mark-icon {
-  color: #2563eb;
-  flex-shrink: 0;
-}
-
-.tab-item:hover {
   color: #0f172a;
+  cursor: pointer;
+  transition: all 0.12s ease;
 }
 
-.tab-active {
-  color: #0f172a !important;
-  border-bottom-color: #0f172a !important;
+.btn-wireframe:hover {
+  background-color: #f1f5f9;
 }
 
-.btn-tab-create {
-  margin-left: auto;
-  color: #2563eb;
+/* 3. Navigation Tabs (Pill Buttons) */
+.wireframe-tabs {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
 }
 
+.tab-pill {
+  padding: 0.55rem 1.85rem;
+  border-radius: 6px;
+  border: 1.5px solid #0f172a;
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: normal;
+  font-size: 0.95rem;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.12s ease;
+}
+
+.tab-pill:hover {
+  background-color: #f8fafc;
+}
+
+.tab-pill-active {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #000000 !important;
+}
+
+/* Modal Styling */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -360,9 +526,13 @@ function handleSelectUser(userId: number) {
   opacity: 0.85;
 }
 
-.check-mark {
-  font-size: 1.25rem;
-  font-weight: 800;
+.check-mark-icon {
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+.role-selected .check-mark-icon {
+  color: #ffffff;
 }
 
 .modal-footer {
