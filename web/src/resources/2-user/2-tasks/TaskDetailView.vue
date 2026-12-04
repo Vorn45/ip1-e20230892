@@ -2,12 +2,12 @@
 import { ref, onMounted, computed, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { Icon } from '@iconify/vue';
-import { useTaskStore } from '../stores/taskStore';
-import { useUserStore } from '../stores/userStore';
-import { useLangStore } from '../stores/langStore';
-import type { TaskStatus } from '../types';
-import LoadingState from '../components/LoadingState.vue';
-import ErrorState from '../components/ErrorState.vue';
+import { useTaskStore } from '../../../stores/taskStore';
+import { useUserStore } from '../../../stores/userStore';
+import { useLangStore } from '../../../stores/langStore';
+import type { TaskStatus } from '../../../types';
+import LoadingState from '../../../components/LoadingState.vue';
+import ErrorState from '../../../components/ErrorState.vue';
 
 const route = useRoute();
 const router = useRouter();

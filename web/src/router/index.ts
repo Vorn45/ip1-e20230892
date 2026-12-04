@@ -9,51 +9,51 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/dashboard',
     name: 'dashboard',
-    component: () => import('../views/DashboardView.vue'),
+    component: () => import('../resources/2-user/1-home/DashboardView.vue'),
     meta: { title: 'Task' }
   },
   {
     path: '/tasks',
     name: 'tasks-list',
-    component: () => import('../views/TasksView.vue'),
+    component: () => import('../resources/2-user/2-tasks/TasksView.vue'),
     meta: { title: 'Tasks Explorer (បញ្ជីការងារ) - PlanFlow' }
   },
   {
     path: '/tasks/new',
     name: 'task-create',
-    component: () => import('../views/CreateTaskView.vue'),
+    component: () => import('../resources/2-user/2-tasks/CreateTaskView.vue'),
     meta: { title: 'Create Task (បង្កើតការងារថ្មី) - PlanFlow' }
   },
   {
     path: '/tasks/:id',
     name: 'task-detail',
-    component: () => import('../views/TaskDetailView.vue'),
+    component: () => import('../resources/2-user/2-tasks/TaskDetailView.vue'),
     props: true,
     meta: { title: 'Task Verification & Detail (ផ្ទៀងផ្ទាត់ទិន្នន័យការងារ) - PlanFlow' }
   },
   {
     path: '/projects',
     name: 'projects-list',
-    component: () => import('../views/ProjectsView.vue'),
+    component: () => import('../resources/2-user/4-project/ProjectsView.vue'),
     meta: { title: 'Projects Overview - PlanFlow' }
   },
   {
     path: '/projects/new',
     name: 'project-create',
-    component: () => import('../views/CreateProjectView.vue'),
+    component: () => import('../resources/2-user/4-project/CreateProjectView.vue'),
     meta: { title: 'Create Project - PlanFlow' }
   },
   {
     path: '/projects/:id',
     name: 'project-detail',
-    component: () => import('../views/ProjectDetailView.vue'),
+    component: () => import('../resources/2-user/4-project/ProjectDetailView.vue'),
     props: true,
     meta: { title: 'Project Details - PlanFlow' }
   },
   {
     path: '/:pathMatch(.*)*',
     name: 'not-found',
-    component: () => import('../views/NotFoundView.vue'),
+    component: () => import('../resources/shared/NotFoundView.vue'),
     meta: { title: 'Page Not Found - PlanFlow' }
   }
 ];

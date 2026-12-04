@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { onMounted } from 'vue';
-import { useProjectStore } from '../stores/projectStore';
-import ProjectCard from '../components/ProjectCard.vue';
-import LoadingState from '../components/LoadingState.vue';
-import EmptyState from '../components/EmptyState.vue';
-import ErrorState from '../components/ErrorState.vue';
+import { useProjectStore } from '../../../stores/projectStore';
+import ProjectCard from './ProjectCard.vue';
+import LoadingState from '../../../components/LoadingState.vue';
+import EmptyState from '../../../components/EmptyState.vue';
+import ErrorState from '../../../components/ErrorState.vue';
 
 const projectStore = useProjectStore();
 

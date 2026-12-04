@@ -2,8 +2,8 @@
 import { onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { Icon } from '@iconify/vue';
-import { useTaskStore } from '../stores/taskStore';
-import { useLangStore } from '../stores/langStore';
+import { useTaskStore } from '../../../stores/taskStore';
+import { useLangStore } from '../../../stores/langStore';
 
 const router = useRouter();
 const taskStore = useTaskStore();

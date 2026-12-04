@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref, reactive, computed } from 'vue';
 import { useRouter } from 'vue-router';
-import { useProjectStore } from '../stores/projectStore';
-import { useUserStore } from '../stores/userStore';
-import type { ProjectStatus } from '../types';
+import { useProjectStore } from '../../../stores/projectStore';
+import { useUserStore } from '../../../stores/userStore';
+import type { ProjectStatus } from '../../../types';
 
 const router = useRouter();
 const projectStore = useProjectStore();

@@ -2,10 +2,10 @@
 import { ref, reactive } from 'vue';
 import { useRouter } from 'vue-router';
 import { Icon } from '@iconify/vue';
-import { useTaskStore } from '../stores/taskStore';
-import { useUserStore } from '../stores/userStore';
-import { useLangStore } from '../stores/langStore';
-import type { Priority, TaskFormData } from '../types';
+import { useTaskStore } from '../../../stores/taskStore';
+import { useUserStore } from '../../../stores/userStore';
+import { useLangStore } from '../../../stores/langStore';
+import type { Priority, TaskFormData } from '../../../types';
 
 const router = useRouter();
 const taskStore = useTaskStore();

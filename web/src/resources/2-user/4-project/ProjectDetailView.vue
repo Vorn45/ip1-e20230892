@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { useProjectStore } from '../stores/projectStore';
-import { useTaskStore } from '../stores/taskStore';
-import { useUserStore } from '../stores/userStore';
-import type { Task, TaskStatus } from '../types';
-import LoadingState from '../components/LoadingState.vue';
-import EmptyState from '../components/EmptyState.vue';
-import ErrorState from '../components/ErrorState.vue';
+import { useProjectStore } from '../../../stores/projectStore';
+import { useTaskStore } from '../../../stores/taskStore';
+import { useUserStore } from '../../../stores/userStore';
+import type { Task, TaskStatus } from '../../../types';
+import LoadingState from '../../../components/LoadingState.vue';
+import EmptyState from '../../../components/EmptyState.vue';
+import ErrorState from '../../../components/ErrorState.vue';
 
 const route = useRoute();
 const router = useRouter();

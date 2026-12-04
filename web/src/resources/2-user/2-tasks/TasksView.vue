@@ -2,11 +2,11 @@
 import { ref, onMounted } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import { Icon } from '@iconify/vue';
-import { useTaskStore } from '../stores/taskStore';
-import { useLangStore } from '../stores/langStore';
-import LoadingState from '../components/LoadingState.vue';
-import EmptyState from '../components/EmptyState.vue';
-import ErrorState from '../components/ErrorState.vue';
+import { useTaskStore } from '../../../stores/taskStore';
+import { useLangStore } from '../../../stores/langStore';
+import LoadingState from '../../../components/LoadingState.vue';
+import EmptyState from '../../../components/EmptyState.vue';
+import ErrorState from '../../../components/ErrorState.vue';
 
 const router = useRouter();
 const route = useRoute();
