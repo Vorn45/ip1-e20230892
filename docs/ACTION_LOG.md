@@ -65,6 +65,31 @@
 
 ---
 
+## 2026-12-04 · Create `api/.env` Template for PostgreSQL Migration
+**Status:** Completed *(Waiting for local DB credentials & `planflow` DB creation to run migration)*
+- **Changes (`api/.env`):** Created git-ignored environment file pointing `DATABASE_URL` to local PostgreSQL (`postgresql://postgres:YOUR_PASSWORD@localhost:5432/planflow?schema=public`) and `PORT=3000`.
+- **Verified by:** Confirmed `postgresql-x64-16` listening on port `5432` and `api/.env` is ignored by `.gitignore`.
+
+---
+
+## 2026-12-04 · PostgreSQL `PlanningDB` Creation & Initial Prisma Migration
+**Status:** Completed
+- **Changes (`api/.env`, `api/prisma/migrations/`):** Configured git-ignored `api/.env` for local PostgreSQL 16 (`PlanningDB`), created `"PlanningDB"`, and applied initial Prisma migration (`init`) creating `User`, `Project`, `Task`, `Comment`, and `TaskStatusHistory` tables plus workflow enums.
+- **Verified by:** `npx prisma migrate dev --name init` and table inspection in PostgreSQL (`PlanningDB`).
+
+---
+
+## 2026-12-04 · M2 Phase 1: API Contract (`docs/api.md`), `PrismaModule` & DB Seed (`PlanningDB`)
+**Status:** Completed *(Team Lead + `architect-docs`, `backend-db`, `qa-tester`)*
+- **API Contract (`docs/api.md`):** Defined Milestone 2 REST endpoints under `/api` aligned with `api/src/resources/` (`2-user/1-home`, `2-user/2-task`, `2-user/4-project`, `1-account/2-profile`), status transition rules, computed `deadlineIndicator` (`OVERDUE`, `DUE_SOON`, `ON_TRACK`, `NO_DEADLINE`), and error JSON contract (`400`/`403`/`404`).
+- **NestJS Prisma Setup (`api/src/prisma/prisma.service.ts`, `prisma.module.ts`, `app.module.ts`, `main.ts`):** Added global `PrismaService` and `ConfigModule`, enabled CORS (`http://localhost:5173`) and global `ValidationPipe({ whitelist: true, transform: true })`, and installed `@nestjs/config`, `class-validator`, `class-transformer`, `tsx`.
+- **Database Seed (`api/prisma/seed.ts`, `api/package.json`):** Created idempotent seed script (`npm run seed` / `prisma.seed`) populating `PlanningDB` with 4 Users, 3 Projects, 10 Tasks (across workflow statuses with overdue & due-soon dates), 6 Comments, and 10 `TaskStatusHistory` rows.
+- **Verified by (`qa-tester`):**
+  - `api/`: `npm run build` (PASS), `npm run lint` (`oxlint`, 0 warnings/errors), `npm test` (1/1 passed), `npm run test:e2e` (1/1 passed), and live PostgreSQL counts (`User`: 4, `Project`: 3, `Task`: 10, `Comment`: 6, `TaskStatusHistory`: 10).
+  - `web/`: `npm run check` (PASS), `npm run lint` (PASS).
+
+---
+
 <!-- Template for new entries:
 
 ## YYYY-MM-DD · Action Title
