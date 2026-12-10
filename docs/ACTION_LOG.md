@@ -90,6 +90,16 @@
 
 ---
 
+## 2026-12-10 · Docker Compose & Container Setup (`docker-compose.yml`)
+**Status:** Partially Completed *(YAML & Dockerfiles created and validated; `docker compose up -d --build` blocked until Docker Desktop is started)*
+- **Files Created:**
+  - `docker-compose.yml` (`db`: PostgreSQL 16 on host port `5433` to avoid conflicting with local Postgres 16 on `5432`; `api`: NestJS + Prisma `migrate deploy` on port `3000`; `web`: Vue Nginx build on port `5173`)
+  - `api/Dockerfile` & `api/.dockerignore`
+  - `web/Dockerfile`, `web/nginx.conf`, & `web/.dockerignore`
+- **Verified by:** `docker compose config -q` passed (`YAML VALID`); `docker compose up -d --build` could not connect because Docker Desktop engine (`//./pipe/dockerDesktopLinuxEngine`) is not running yet.
+
+---
+
 <!-- Template for new entries:
 
 ## YYYY-MM-DD · Action Title
