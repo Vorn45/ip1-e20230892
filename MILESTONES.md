@@ -48,15 +48,17 @@
 ---
 
 ## M2 Backend API (Week 7)
-*(Pending Week 7)*
-- [ ] API contract (`docs/api.md`) and ERD in `docs/`
-- [ ] NestJS API with one module per resource (controller, service, DTOs)
-- [ ] Prisma schema, migrations and a seed script; PostgreSQL runs in Docker
-- [ ] CRUD endpoints for at least 3 entities, with server-side validation
-- [ ] Correct status codes (200, 201, 204, 400, 404) and consistent error JSON
+*(Week 7 – Implemented against local PostgreSQL `PlanningDB`; Docker Compose & Dockerfiles ready pending Docker Desktop daemon)*
+- [x] API contract (`docs/api.md`) and ERD (`docs/ERD.md`) in `docs/`
+- [x] NestJS API with one module per resource (`1-account/2-profile` Users, `2-user/1-home`, `2-user/4-project`, `2-user/2-task` + Comments)
+- [x] Prisma schema, migrations and a seed script (`PlanningDB` migrated & seeded; `docker-compose.yml` + Dockerfiles prepared for PostgreSQL in Docker — Docker Desktop daemon must be started locally for `docker compose up -d --build`)
+- [x] CRUD endpoints for Projects, Tasks, Comments (+ Users & Home summary), with `class-validator` server-side validation
+- [x] Correct status codes (200, 201, 204, 400, 403, 404) and consistent error JSON
 
 ### Explain: Why did you choose this relation (1-N or N-N) between two of your entities?
-*To be completed in M2.*
+1. **`Project` → `Task` (`1-N`):** Each `Project` contains many `Task` records via `Task.projectId` (non-null foreign key with `onDelete: Cascade`), and every `Task` belongs to a single `Project`. Because deliverables in PlanFlow belong to one project workstream, a direct `1-N` foreign key avoids a redundant `N-N` join table, simplifies project-scoped progress/summary queries (`GET /api/home/summary`, `GET /api/projects/:id`), and ensures deleting a project cleanly cascades to its tasks.
+2. **`User` → `Task` (`1-N` across `requesterId`, `assigneeId`, `reviewerId`):** Rather than an ambiguous `N-N` user-task membership table, `Task` stores three explicit `1-N` foreign keys to `User` (`RequestedTasks`, `AssignedTasks`, `ReviewedTasks` in `api/prisma/schema.prisma`). This establishes single-person accountability per role, lets the API enforce `MEMBER` ownership rules (`task.assigneeId === changedById`) and manager review approval (`403 Forbidden`) with direct indexed lookups, and keeps `assigneeId` nullable until a task is scheduled.
+3. **Why `N-N` was unnecessary in M2:** Project ownership (`Project.ownerId` → `User`) and task discussions (`Comment.taskId` → `Task`, `Comment.authorId` → `User`) also follow clean `1-N` ownership (one accountable `MANAGER` per project; one author and one task per comment). Avoiding speculative `N-N` join tables keeps Prisma queries, DTO validation, and M2 CRUD endpoints focused and maintainable.
 
 ---
 

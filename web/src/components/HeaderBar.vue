@@ -143,26 +143,42 @@ function handleSelectUser(userId: number) {
           <router-link
             to="/dashboard"
             class="tab-pill"
-            :class="{ 'tab-pill-active': route.path === '/dashboard' || route.path.startsWith('/tasks') }"
+            :class="{
+              'tab-pill-active':
+                (route.path === '/dashboard' && (!route.query.tab || route.query.tab === 'tasks')) ||
+                route.path.startsWith('/tasks')
+            }"
           >
             {{ langStore.currentLang === 'km' ? 'ការងារ' : 'Tasks' }}
           </router-link>
 
-          <button type="button" class="tab-pill">
+          <router-link
+            to="/dashboard?tab=activities"
+            class="tab-pill"
+            :class="{ 'tab-pill-active': route.query.tab === 'activities' }"
+          >
             {{ langStore.currentLang === 'km' ? 'សកម្មភាព' : 'Activities' }}
-          </button>
+          </router-link>
 
           <router-link
             to="/projects"
             class="tab-pill"
-            :class="{ 'tab-pill-active': route.path.startsWith('/projects') }"
+            :class="{
+              'tab-pill-active':
+                route.path.startsWith('/projects') ||
+                (route.path === '/dashboard' && route.query.tab === 'projects')
+            }"
           >
             {{ langStore.currentLang === 'km' ? 'គម្រោង' : 'Projects' }}
           </router-link>
 
-          <button type="button" class="tab-pill">
+          <router-link
+            to="/dashboard?tab=reports"
+            class="tab-pill"
+            :class="{ 'tab-pill-active': route.query.tab === 'reports' }"
+          >
             {{ langStore.currentLang === 'km' ? 'របាយការណ៍' : 'Reports' }}
-          </button>
+          </router-link>
         </nav>
       </div>
     </div>
@@ -222,10 +238,10 @@ function handleSelectUser(userId: number) {
   background-color: #ffffff;
 }
 
-/* 1. Tall Top Gray Cover Banner */
+/* 1. Soft Friendly Cover Banner */
 .cover-banner {
-  background-color: #f1f3f5;
-  border-bottom: 1.5px solid #0f172a;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 55%, #eef2ff 100%);
+  border-bottom: 1px solid #e2e8f0;
   height: 200px;
   position: relative;
 }
@@ -248,13 +264,14 @@ function handleSelectUser(userId: number) {
 .btn-tool,
 .btn-tool-icon {
   background: #ffffff;
-  border: 1.5px solid #0f172a;
-  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
   padding: 0.35rem 0.65rem;
   font-size: 0.85rem;
   font-family: inherit;
-  font-weight: 600;
-  color: #0f172a;
+  font-weight: 500;
+  color: #1e293b;
+  box-shadow: none;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -272,7 +289,6 @@ function handleSelectUser(userId: number) {
 .btn-tool:hover,
 .btn-tool-icon:hover {
   background-color: #f8fafc;
-  transform: translateY(-1px);
 }
 
 /* 2. White Profile Section */
@@ -304,13 +320,13 @@ function handleSelectUser(userId: number) {
   width: 110px;
   height: 110px;
   border-radius: 50%;
-  background-color: #e5e7eb;
-  border: 2px solid #0f172a;
+  background-color: #eef2ff;
+  border: 2px solid #cbd5e1;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #374151;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+  color: #334155;
+  box-shadow: none;
 }
 
 .profile-details {
@@ -334,26 +350,26 @@ function handleSelectUser(userId: number) {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: #0f172a;
+  color: #475569;
 }
 
 .profile-name-text {
-  font-size: 1.35rem;
-  font-weight: normal;
+  font-size: 1.4rem;
+  font-weight: 500;
   color: #0f172a;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .profile-phone-text {
-  font-size: 0.9rem;
-  font-weight: normal;
-  color: #0f172a;
+  font-size: 0.925rem;
+  font-weight: 400;
+  color: #475569;
 }
 
 .profile-role-text {
   font-size: 0.95rem;
-  font-weight: normal;
-  color: #4b5563;
+  font-weight: 400;
+  color: #64748b;
 }
 
 .profile-actions {
@@ -362,40 +378,42 @@ function handleSelectUser(userId: number) {
   gap: 0.75rem;
   align-self: center;
   padding-top: 0.85rem;
-  }
+}
 
 .btn-wireframe {
   background: #ffffff;
-  border: 1.5px solid #0f172a;
-  border-radius: 6px;
-  padding: 0.45rem 1.25rem;
-  font-size: 0.875rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0.5rem 1.2rem;
+  font-size: 0.9rem;
   font-family: inherit;
-  font-weight: 700;
-  color: #0f172a;
+  font-weight: 500;
+  color: #1e293b;
+  box-shadow: none;
   cursor: pointer;
   transition: all 0.12s ease;
 }
 
 .btn-wireframe:hover {
-  background-color: #f1f5f9;
+  background-color: #f8fafc;
 }
 
 /* 3. Navigation Tabs (Pill Buttons) */
 .wireframe-tabs {
   display: flex;
-  gap: 0.75rem;
-  margin-top: 1.25rem;
+  gap: 0.65rem;
+  margin-top: 2rem;
 }
 
 .tab-pill {
-  padding: 0.55rem 1.85rem;
-  border-radius: 6px;
-  border: 1.5px solid #0f172a;
+  padding: 0.55rem 1.7rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
   background: #ffffff;
-  color: #0f172a;
-  font-weight: normal;
+  color: #334155;
+  font-weight: 500;
   font-size: 0.95rem;
+  line-height: 1.5;
   font-family: inherit;
   text-decoration: none;
   cursor: pointer;
@@ -410,9 +428,9 @@ function handleSelectUser(userId: number) {
 }
 
 .tab-pill-active {
-  background-color: #000000 !important;
+  background-color: #0f172a !important;
   color: #ffffff !important;
-  border-color: #000000 !important;
+  border-color: #0f172a !important;
 }
 
 /* Modal Styling */
@@ -428,11 +446,12 @@ function handleSelectUser(userId: number) {
 
 .modal-card {
   background: #ffffff;
-  border-radius: 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
   width: 90%;
   max-width: 520px;
   padding: 1.75rem;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+  box-shadow: none;
 }
 
 .modal-header {
@@ -442,8 +461,8 @@ function handleSelectUser(userId: number) {
 }
 
 .modal-title {
-  font-size: 1.25rem;
-  font-weight: 800;
+  font-size: 1.2rem;
+  font-weight: 600;
   color: #0f172a;
 }
 
@@ -469,8 +488,8 @@ function handleSelectUser(userId: number) {
 }
 
 .role-option {
-  border: 1.5px solid #e2e8f0;
-  border-radius: 0.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
   padding: 0.85rem 1rem;
   display: flex;
   justify-content: space-between;
@@ -496,7 +515,7 @@ function handleSelectUser(userId: number) {
 }
 
 .role-opt-name {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.95rem;
 }
 

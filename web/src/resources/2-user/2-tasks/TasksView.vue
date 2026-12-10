@@ -357,37 +357,45 @@ function getStatusLabel(status: string) {
 <style scoped>
 .tasks-page-layout {
   display: flex;
+  align-items: flex-start;
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 2.5rem;
+  gap: 1.5rem;
   min-height: calc(100vh - 110px);
 }
 
 .sidebar-nav {
-  width: 170px;
-  background-color: #f8fafc;
-  border-right: 1.5px solid #0f172a;
-  padding: 1.25rem 0.85rem;
+  width: 215px;
+  flex-shrink: 0;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 1rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
 .back-circle-btn {
-  width: 44px;
-  height: 44px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  border: 1.5px solid #0f172a;
+  border: 1px solid #cbd5e1;
   background: #ffffff;
-  font-size: 1.5rem;
-  font-weight: 800;
+  color: #334155;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   transition: all 0.15s ease;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.25rem;
 }
 
 .back-circle-btn:hover {
   background-color: #0f172a;
+  border-color: #0f172a;
   color: #ffffff;
 }
 
@@ -400,25 +408,27 @@ function getStatusLabel(status: string) {
 .menu-btn {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  border: 1.5px solid #0f172a;
-  border-radius: 0.5rem;
+  gap: 0.6rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
   background-color: #ffffff;
-  padding: 0.65rem 0.75rem;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #0f172a;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.925rem;
+  font-weight: 500;
+  color: #334155;
   cursor: pointer;
   text-align: left;
   transition: all 0.15s ease;
 }
 
-.menu-btn:hover {
+.menu-btn:hover:not(.menu-btn-disabled) {
   background-color: #f1f5f9;
+  color: #0f172a;
 }
 
 .menu-btn-active {
   background-color: #0f172a !important;
+  border-color: #0f172a !important;
   color: #ffffff !important;
 }
 
@@ -429,82 +439,108 @@ function getStatusLabel(status: string) {
 
 .tasks-content-area {
   flex: 1;
-  padding: 1.5rem;
-  max-width: 1100px;
+  min-width: 0;
+  padding: 0;
 }
 
 .tasks-top-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
   margin-bottom: 1rem;
 }
 
 .search-input-wrap {
   position: relative;
-  width: 420px;
+  flex: 1;
+  max-width: 460px;
 }
 
 .search-icon {
   position: absolute;
-  left: 0.75rem;
+  left: 0.85rem;
   top: 50%;
   transform: translateY(-50%);
   color: #64748b;
-  font-size: 0.95rem;
+  pointer-events: none;
 }
 
 .search-input {
   width: 100%;
-  border: 1.5px solid #0f172a;
-  border-radius: 0.5rem;
-  padding: 0.6rem 0.75rem 0.6rem 2.25rem;
-  font-size: 0.9rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem 0.65rem 2.5rem;
+  font-size: 0.925rem;
+  font-weight: 400;
+  color: #1e293b;
+  background-color: #ffffff;
   outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.search-input::placeholder {
+  color: #94a3b8;
+}
+
+.search-input:focus {
+  border-color: #3b82f6;
+}
+
+.top-bar-right {
+  flex-shrink: 0;
 }
 
 .btn-create-black {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.4rem;
   background-color: #0f172a;
   color: #ffffff;
-  border: 1.5px solid #0f172a;
-  padding: 0.55rem 1.15rem;
-  font-weight: 700;
-  border-radius: 0.5rem;
+  border: 1px solid #0f172a;
+  padding: 0.62rem 1.2rem;
+  font-size: 0.925rem;
+  font-weight: 500;
+  border-radius: 8px;
   text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.btn-create-black:hover {
+  background-color: #1e293b;
 }
 
 .cell-comments-inner {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  color: #64748b;
-  font-weight: 600;
+  gap: 0.35rem;
+  color: #475569;
+  font-weight: 500;
 }
 
 .filter-pills-row {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.6rem;
+  flex-wrap: wrap;
   margin-bottom: 1.25rem;
-  overflow-x: auto;
 }
 
 .pill-btn {
   background: #ffffff;
   border: 1px solid #cbd5e1;
-  border-radius: 2rem;
-  padding: 0.35rem 0.85rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #475569;
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #334155;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .pill-btn:hover {
   background-color: #f1f5f9;
+  color: #0f172a;
 }
 
 .pill-active {
@@ -515,9 +551,9 @@ function getStatusLabel(status: string) {
 
 .wireframe-table-card {
   background: #ffffff;
-  border: 1.5px solid #0f172a;
-  border-radius: 0.5rem;
-  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  overflow-x: auto;
 }
 
 .balsamiq-table {
@@ -526,19 +562,22 @@ function getStatusLabel(status: string) {
 }
 
 .balsamiq-table th {
-  background-color: #f1f5f9;
-  border-bottom: 1.5px solid #0f172a;
-  padding: 0.75rem 1rem;
-  font-size: 0.825rem;
-  font-weight: 800;
-  color: #0f172a;
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0.9rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #334155;
   text-align: left;
+  white-space: nowrap;
 }
 
 .balsamiq-table td {
-  border-bottom: 1px solid #e2e8f0;
-  padding: 0.85rem 1rem;
-  font-size: 0.875rem;
+  border-bottom: 1px solid #f1f5f9;
+  padding: 1rem 1.1rem;
+  font-size: 0.925rem;
+  line-height: 1.5;
+  color: #1e293b;
 }
 
 .table-click-row {
@@ -551,71 +590,98 @@ function getStatusLabel(status: string) {
 }
 
 .cell-code {
-  font-weight: 700;
-  color: #0f172a;
+  font-weight: 500;
+  color: #475569;
+  white-space: nowrap;
 }
 
 .cell-title {
-  font-weight: 700;
+  font-weight: 500;
   color: #0f172a;
 }
 
-.cell-date {
-  color: #64748b;
-  font-size: 0.825rem;
-}
-
-.cell-comments {
-  color: #64748b;
-  font-size: 0.825rem;
-}
-
-.cell-assignee {
-  color: #334155;
-  font-size: 0.825rem;
-}
-
+.cell-date,
+.cell-comments,
+.cell-assignee,
 .cell-duration {
-  color: #64748b;
-  font-size: 0.825rem;
+  font-size: 0.875rem;
+  color: #475569;
+  white-space: nowrap;
 }
 
 .status-chip {
-  padding: 0.2rem 0.55rem;
-  border-radius: 0.25rem;
-  font-size: 0.75rem;
-  font-weight: 700;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.825rem;
+  font-weight: 500;
+  white-space: nowrap;
   display: inline-block;
+}
+
+.badge-todo {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.badge-prog {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.badge-rev {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.badge-done {
+  background: #dcfce7;
+  color: #15803d;
 }
 
 .table-pagination-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.85rem 1rem;
-  background-color: #ffffff;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.9rem 1.1rem;
+  background: #f8fafc;
   border-top: 1px solid #e2e8f0;
 }
 
 .pagination-info {
-  font-size: 0.8rem;
-  color: #64748b;
+  font-size: 0.875rem;
+  color: #475569;
 }
 
 .pagination-btn-group {
   display: flex;
-  gap: 0.25rem;
+  gap: 0.35rem;
 }
 
 .btn-pager {
-  min-width: 32px;
-  height: 32px;
+  min-width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid #cbd5e1;
   background: #ffffff;
-  border-radius: 0.25rem;
-  font-weight: 700;
-  font-size: 0.85rem;
+  color: #334155;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 0.875rem;
   cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-pager:hover:not(:disabled):not(.pager-active) {
+  background-color: #f1f5f9;
+}
+
+.btn-pager:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .pager-active {
@@ -632,8 +698,9 @@ function getStatusLabel(status: string) {
 
 .kanban-col {
   background: #ffffff;
-  border: 1.5px solid #0f172a;
-  border-radius: 0.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  box-shadow: none;
   padding: 1rem;
 }
 
@@ -642,20 +709,20 @@ function getStatusLabel(status: string) {
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 1rem;
-  border-bottom: 1.5px solid #0f172a;
-  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 0.65rem;
 }
 
 .col-title {
-  font-size: 1rem;
-  font-weight: 800;
+  font-size: 0.95rem;
+  font-weight: 500;
   color: #0f172a;
 }
 
 .col-count {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: #64748b;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .kanban-cards-stack {
@@ -665,23 +732,27 @@ function getStatusLabel(status: string) {
 }
 
 .kanban-card {
-  border: 1.5px solid #0f172a;
-  border-radius: 0.5rem;
-  padding: 0.85rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  box-shadow: none;
+  padding: 0.9rem;
   background: #ffffff;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .kanban-card:hover {
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+  box-shadow: none;
+  border-color: #94a3b8;
+  background-color: #f8fafc;
 }
 
 .kcard-title {
-  font-size: 0.875rem;
-  font-weight: 700;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.45;
   color: #0f172a;
-  margin-bottom: 0.65rem;
+  margin: 0 0 0.65rem;
 }
 
 .kcard-bottom {
@@ -691,21 +762,76 @@ function getStatusLabel(status: string) {
 }
 
 .kcard-code {
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: #475569;
+}
+
+.kcard-user {
   color: #64748b;
 }
 
 .btn-add-kcard {
-  display: block;
-  text-align: center;
-  padding: 0.5rem;
-  border: 1.5px dashed #0f172a;
-  border-radius: 0.5rem;
-  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  color: #334155;
   text-decoration: none;
-  font-size: 0.825rem;
-  font-weight: 700;
-  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
+  transition: all 0.15s ease;
+}
+
+.btn-add-kcard:hover {
+  border-color: #94a3b8;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+@media (max-width: 900px) {
+  .tasks-page-layout {
+    flex-direction: column;
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .sidebar-nav {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .back-circle-btn {
+    margin-bottom: 0;
+  }
+
+  .sidebar-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    flex: 1;
+  }
+
+  .tasks-content-area {
+    width: 100%;
+  }
+
+  .tasks-top-bar {
+    flex-wrap: wrap;
+  }
+
+  .search-input-wrap {
+    max-width: none;
+    min-width: 220px;
+  }
+
+  .kanban-board-grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

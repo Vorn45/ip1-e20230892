@@ -1,15 +1,22 @@
 <script setup lang="ts">
 import { onMounted } from 'vue';
 import { useProjectStore } from '../../../stores/projectStore';
+import { useTaskStore } from '../../../stores/taskStore';
 import ProjectCard from './ProjectCard.vue';
 import LoadingState from '../../../components/LoadingState.vue';
 import EmptyState from '../../../components/EmptyState.vue';
 import ErrorState from '../../../components/ErrorState.vue';
 
 const projectStore = useProjectStore();
+const taskStore = useTaskStore();
 
-onMounted(() => {
-  projectStore.fetchProjects();
+const PROJECT_ACCENTS = ['amber', 'blue', 'emerald', 'purple'] as const;
+
+onMounted(async () => {
+  await Promise.all([
+    projectStore.fetchProjects(),
+    taskStore.fetchExplorerTasks()
+  ]);
 });
 
 function handleResetFilters() {
@@ -115,9 +122,12 @@ function handleResetFilters() {
     <!-- Projects Grid -->
     <div v-else class="projects-grid">
       <ProjectCard
-        v-for="project in projectStore.filteredProjects"
+        v-for="(project, index) in projectStore.filteredProjects"
         :key="project.id"
         :project="project"
+        :accent="PROJECT_ACCENTS[index % PROJECT_ACCENTS.length]"
+        :tasks-done="taskStore.getProjectTaskCounts(project.id).tasksDone"
+        :tasks-total="taskStore.getProjectTaskCounts(project.id).tasksTotal"
       />
     </div>
   </div>
@@ -125,9 +135,9 @@ function handleResetFilters() {
 
 <style scoped>
 .page-container {
-  max-width: 1200px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 2rem 1.5rem;
+  padding: 1.25rem 1.5rem 2.5rem;
 }
 
 .header-section {
@@ -139,7 +149,7 @@ function handleResetFilters() {
 
 .page-title {
   font-size: 1.75rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #0f172a;
 }
 
@@ -158,17 +168,18 @@ function handleResetFilters() {
 
 .metric-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #cbd5e1;
   border-radius: 0.75rem;
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+  box-shadow: none;
 }
 
 .metric-label {
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 500;
   color: #64748b;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -176,7 +187,7 @@ function handleResetFilters() {
 
 .metric-value {
   font-size: 1.75rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #0f172a;
 }
 
@@ -204,7 +215,19 @@ function handleResetFilters() {
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

@@ -256,7 +256,7 @@ async function handleAddComment() {
 
 <style scoped>
 .task-detail-page {
-  max-width: 1200px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 1.5rem;
 }
@@ -272,28 +272,35 @@ async function handleAddComment() {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  background: none;
-  border: 1.5px solid #0f172a;
-  border-radius: 0.375rem;
-  padding: 0.4rem 0.85rem;
-  font-weight: 700;
-  font-size: 0.85rem;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0.45rem 0.9rem;
+  font-weight: 500;
+  font-size: 0.875rem;
   cursor: pointer;
+  color: #334155;
+  transition: all 0.12s ease;
+}
+
+.back-link-btn:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
   color: #0f172a;
 }
 
 .page-code-tag {
-  font-weight: 800;
+  font-weight: 500;
   font-size: 1rem;
   color: #64748b;
 }
 
 .verification-drawer-card {
   background: #ffffff;
-  border: 1.5px solid #0f172a;
-  border-radius: 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
   padding: 1.75rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  box-shadow: none;
 }
 
 .verification-grid {
@@ -314,7 +321,7 @@ async function handleAddComment() {
   align-items: center;
   gap: 0.4rem;
   font-size: 1.15rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #0f172a;
 }
 
@@ -323,16 +330,17 @@ async function handleAddComment() {
 }
 
 .code-badge {
-  font-weight: 800;
+  font-weight: 500;
   font-size: 0.85rem;
   background-color: #f1f5f9;
-  padding: 0.2rem 0.5rem;
-  border-radius: 0.25rem;
+  color: #475569;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
 }
 
 .task-h3 {
   font-size: 1.35rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #0f172a;
   margin-bottom: 0.5rem;
 }
@@ -367,16 +375,16 @@ async function handleAddComment() {
   align-items: center;
   gap: 0.35rem;
   color: #64748b;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .info-val {
   color: #0f172a;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .actions-panel {
-  border-top: 1.5px solid #0f172a;
+  border-top: 1px solid #e2e8f0;
   padding-top: 1.25rem;
 }
 
@@ -401,12 +409,17 @@ async function handleAddComment() {
   justify-content: center;
   gap: 0.4rem;
   background: #ffffff;
-  border: 1.5px solid #0f172a;
-  color: #0f172a;
-  font-weight: 700;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+  font-weight: 500;
   padding: 0.65rem;
-  border-radius: 0.375rem;
+  border-radius: 8px;
   cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.btn-changes:hover {
+  background-color: #f8fafc;
 }
 
 .btn-approve {
@@ -416,12 +429,17 @@ async function handleAddComment() {
   justify-content: center;
   gap: 0.4rem;
   background: #0f172a;
-  border: 1.5px solid #0f172a;
+  border: 1px solid #0f172a;
   color: #ffffff;
-  font-weight: 700;
+  font-weight: 500;
   padding: 0.65rem;
-  border-radius: 0.375rem;
+  border-radius: 8px;
   cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.btn-approve:hover {
+  background-color: #1e293b;
 }
 
 .discussion-section {
@@ -436,7 +454,7 @@ async function handleAddComment() {
   align-items: center;
   gap: 0.4rem;
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #0f172a;
   margin-bottom: 1rem;
 }
@@ -445,7 +463,7 @@ async function handleAddComment() {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.875rem;
   color: #0f172a;
 }
@@ -469,7 +487,7 @@ async function handleAddComment() {
 .comment-card {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 0.5rem;
+  border-radius: 8px;
   padding: 0.75rem;
 }
 
@@ -478,11 +496,6 @@ async function handleAddComment() {
   justify-content: space-between;
   font-size: 0.75rem;
   margin-bottom: 0.35rem;
-}
-
-.author-name {
-  font-weight: 700;
-  color: #0f172a;
 }
 
 .comment-date {
@@ -502,10 +515,10 @@ async function handleAddComment() {
 
 .alert {
   padding: 0.75rem 1rem;
-  border-radius: 0.375rem;
+  border-radius: 8px;
   margin-bottom: 1rem;
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .alert-success {

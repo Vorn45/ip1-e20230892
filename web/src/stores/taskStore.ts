@@ -182,6 +182,20 @@ export const useTaskStore = defineStore('task', () => {
     fetchExplorerTasks();
   }
 
+  function getProjectTaskCounts(projectId: number): {
+    tasksDone: number | undefined;
+    tasksTotal: number | undefined;
+  } {
+    const matching = paginatedTasks.value.data.filter((t) => t.projectId === projectId);
+    if (matching.length === 0) {
+      return { tasksDone: undefined, tasksTotal: undefined };
+    }
+    return {
+      tasksDone: matching.filter((t) => t.status === 'DONE').length,
+      tasksTotal: matching.length
+    };
+  }
+
   return {
     projectTasks,
     currentTask,
@@ -201,6 +215,7 @@ export const useTaskStore = defineStore('task', () => {
     addComment,
     selectTask,
     setPage,
-    resetFilters
+    resetFilters,
+    getProjectTaskCounts
   };
 });
