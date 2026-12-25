@@ -23,7 +23,7 @@
 ---
 
 ## M1 Frontend Prototype (Week 5)
-- [x] Wireframes (photo or tool) of the main screens in `docs/` (`docs/wireframes/balsamiq_wireframes.pdf` and SVGs: `01-projects-dashboard.svg`, `02-project-detail.svg`, `03-create-project-form.svg`, `04-task-explorer.svg`)
+- [x] Wireframes (photo or tool) of the main screens in `docs/` (`docs/wireframes/balsamiq_wireframes.pdf` and `docs/wireframes/README.md` covering Pages 5, 13–14, 16, and 17–18)
 - [x] Vue 3 + TypeScript app created with Vite; strict mode on; ESLint passes
 - [x] At least 4 routes, including a detail page with a route parameter (`/`, `/dashboard`, `/tasks`, `/tasks/new`, `/tasks/:id`, `/projects`, `/projects/:id`)
 - [x] At least one form with client-side validation (`CreateTaskView.vue` with real-time validation on title, category, priority, due date, assignee, and file attachments dropzone matching Balsamiq Page 16; also `CreateProjectView.vue`)

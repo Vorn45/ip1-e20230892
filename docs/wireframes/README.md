@@ -4,16 +4,16 @@ This directory contains the authentic UI/UX wireframes for **PlanFlow**, designe
 
 ---
 
-## 1. Core Milestone 1 Screens (SVG Wireframes)
+## 1. Core Milestone 1 Screens (Balsamiq Pages)
 
-As specified in the course requirements and prioritized for Milestone 1 (**4 core interactive screens**):
+As specified in the course requirements and prioritized for Milestone 1 (**4 core interactive screens**, exported in [balsamiq_wireframes.pdf](./balsamiq_wireframes.pdf)):
 
-| # | Wireframe File | Route | Balsamiq Page | Feature Description |
-|---|---|---|---|---|
-| **1** | [01-projects-dashboard.svg](./01-projects-dashboard.svg) | `/dashboard` | **Page 5** | **Work Summary & Dashboard:** Profile header (Lead / Manager), task metrics breakdown (Total: `១២៣`, Todo: `១៨`, In Progress: `៣២`, In Review: `១៦`, Completed: `៥៧`), 59.35% completion rate progress bar, and newly assigned tasks cards. |
-| **2** | [04-task-explorer.svg](./04-task-explorer.svg) | `/tasks` | **Page 13 & 14** | **Tasks Explorer (Table & Kanban):** Left sidebar navigation (Table view, Kanban board, Status filters), live search by code/title, status badges, assignee labels, and pagination controls. |
-| **3** | [03-create-project-form.svg](./03-create-project-form.svg) | `/tasks/new` | **Page 16** | **Create Task Form:** Drag-and-drop file attachment dropzone (PNG, JPG, PDF max 2MB), task title, category select, priority selector, due date picker, assignee dropdown, and real-time client-side validation. |
-| **4** | [02-project-detail.svg](./02-project-detail.svg) | `/tasks/:id` | **Page 17 & 18** | **Task Verification & Detail Page:** Route parameter `:id`, task code (e.g. `#000b-005` / `CCN-024800`), role-enforced approval buttons (*Request Changes* `ស្នើសុំកែប្រែ` vs *Approve* `✓ អនុម័តការផ្ទៀងផ្ទាត់`), and interactive comments discussion feed. |
+| # | Route | Balsamiq Page | Feature Description |
+|---|---|---|---|
+| **1** | `/dashboard` | **Page 5** | **Work Summary & Dashboard:** Profile header (Lead / Manager), task metrics breakdown, completion rate progress bar, and newly assigned tasks cards. |
+| **2** | `/tasks` | **Page 13 & 14** | **Tasks Explorer (Table & Kanban):** Left sidebar navigation (Table view, Kanban board, Status filters), live search by code/title, status badges, assignee labels, and pagination controls. |
+| **3** | `/tasks/new` | **Page 16** | **Create Task Form:** Drag-and-drop file attachment dropzone (PNG, JPG, PDF max 2MB), task title, category select, priority selector, due date picker, assignee dropdown, and real-time client-side validation. |
+| **4** | `/tasks/:id` | **Page 17 & 18** | **Task Verification & Detail Page:** Route parameter `:id`, task code, role-enforced approval buttons (*Request Changes* `ស្នើសុំកែប្រែ` vs *Approve* `✓ អនុម័តការផ្ទៀងផ្ទាត់`), and interactive comments discussion feed. |
 
 ---
 

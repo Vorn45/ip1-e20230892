@@ -3,8 +3,8 @@
 > Fill this before each score check.
 
 ## Check 1 – Project Setup
-- [ ] README.md describes how to run both frontend and backend *(root `README.md` currently documents frontend only; backend instructions are in `api/README.md`)*
-- [ ] AI_LOG.md has entries for all AI usage *(`AI_LOG.md` not yet created; project progress is tracked in `docs/ACTION_LOG.md`)*
+- [x] README.md describes how to run both frontend and backend *(covers `web/` + `api/`, PostgreSQL/Prisma migration & seed, and `docker compose`)*
+- [x] AI_LOG.md has entries for all AI usage *(root `AI_LOG.md` updated through M2 alongside `docs/ACTION_LOG.md`)*
 - [x] DECISIONS.md documents design choices
 - [x] SPEC.md contains user stories and acceptance criteria
 - [x] Wireframes exist in `docs/wireframes/`

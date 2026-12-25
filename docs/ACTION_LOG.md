@@ -200,6 +200,17 @@
 
 ---
 
+## 2026-12-25 · M2 Submission Documentation & Checklist Completion
+**Status:** Completed
+- **Documentation & Setup (`README.md`, `AI_LOG.md`, `CHECK.md`, `MILESTONES.md`, `docs/wireframes/README.md`, `api/.env.example`):**
+  - Updated root `README.md` for Milestone 2 with setup, migration, seed, test, and run instructions for both `api/` and `web/` plus `docker compose`.
+  - Restored and updated `AI_LOG.md` through M2 (`2026-10-20` to `2026-12-10`).
+  - Removed stale references to deleted `.svg` wireframes in `MILESTONES.md` and `docs/wireframes/README.md`.
+  - Aligned `api/.env.example` (`PlanningDB`, `PORT=3000`, `CORS_ORIGIN=http://localhost:5173`) and marked Check 1 complete in `CHECK.md`.
+- **Verified by:** `api/` (`npm run build`, `npm run lint`, `npm test`, `npm run test:e2e`), `web/` (`npm run check`, `npm run lint`, `npm run build`), `docker compose config -q`, and `git status`.
+
+---
+
 <!-- Template for new entries:
 
 ## YYYY-MM-DD · Action Title
